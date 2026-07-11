@@ -8,9 +8,29 @@ const PORT = process.env.PORT || 5000;
 const FRONTEND_URL = process.env.FRONTEND_URL || "http://localhost:3000";
 
 // ─── Middleware ──────────────────────────────────────────────────────────────
+const allowedOrigins = [
+  FRONTEND_URL,
+  "http://localhost:3000",
+];
+
 app.use(
   cors({
-    origin: [FRONTEND_URL, "http://localhost:3000", "https://*.vercel.app"],
+    origin: (origin, callback) => {
+      // Allow requests without Origin (Postman, health checks)
+      if (!origin) return callback(null, true);
+
+      // Allow configured origins
+      if (allowedOrigins.includes(origin)) {
+        return callback(null, true);
+      }
+
+      // Allow all Vercel deployments
+      if (origin.endsWith(".vercel.app")) {
+        return callback(null, true);
+      }
+
+      return callback(new Error("Not allowed by CORS"));
+    },
     methods: ["GET", "POST", "OPTIONS"],
     allowedHeaders: ["Content-Type", "Authorization"],
     credentials: true,
@@ -57,7 +77,7 @@ app.listen(PORT, () => {
   console.log(`
   ╔═══════════════════════════════════════╗
   ║   GrowEasy CSV Importer API           ║
-  ║   Running on http://localhost:${PORT}   ║
+  ║   Running on port ${PORT}   ║
   ╚═══════════════════════════════════════╝
   `);
 });
