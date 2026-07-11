@@ -5,7 +5,7 @@ After import, view and manage all imported leads on the dedicated **Manage Leads
 
 > Built for the **GrowEasy Software Developer Assignment**
 
----
+---    
 
 ## ✨ Features
 
@@ -14,7 +14,7 @@ After import, view and manage all imported leads on the dedicated **Manage Leads
 | Drag & Drop CSV upload | ✅ |
 | Auto-delimiter detection (`,` `;` `\t` `|`) | ✅ |
 | CSV preview table (sticky headers, scroll) | ✅ |
-| AI field mapping with Gemini 1.5 Flash | ✅ |
+| AI field mapping with Gemini 2.5 Flash | ✅ |
 | Batch processing (10 records / batch) | ✅ |
 | Retry mechanism for failed batches (3×) | ✅ |
 | Progress indicators during AI processing | ✅ |
@@ -38,7 +38,7 @@ After import, view and manage all imported leads on the dedicated **Manage Leads
 |---|---|
 | **Frontend** | Next.js 14, TypeScript, Vanilla CSS |
 | **Backend** | Node.js, Express, TypeScript |
-| **AI** | Google Gemini 1.5 Flash |
+| **AI** | Google Gemini 2.5 Flash |
 | **CSV Parsing** | csv-parse |
 | **File Upload** | Multer |
 | **Persistence** | localStorage (client-side leads cache) |
@@ -105,7 +105,7 @@ groweasy-csv-importer/
 
 ### 1. Clone the Repository
 ```bash
-git clone https://github.com/YOUR_USERNAME/groweasy-csv-importer.git
+git clone https://github.com/meghana-jayaraj/groweasy-ai-csv-importer.git
 cd groweasy-csv-importer
 ```
 
@@ -160,6 +160,20 @@ echo "GEMINI_API_KEY=your_key_here" > .env
 docker-compose up --build
 # App available at http://localhost:3000
 ```
+
+---
+
+## Supported CSV Formats
+
+The importer has been tested with:
+
+- Facebook Lead Exports
+- Google Ads Exports
+- Real Estate CRM Exports
+- Sales Reports
+- Marketing Agency CSVs
+- Manually Created Spreadsheets
+- Standard CRM CSV Format
 
 ---
 
@@ -231,7 +245,7 @@ Health check endpoint.
 
 1. CSV is parsed into raw records (any column names)
 2. Records are split into **batches of 10**
-3. Each batch is sent to **Gemini 1.5 Flash** with a detailed prompt
+3. Each batch is sent to **Gemini 2.5 Flash** with a detailed prompt
 4. The prompt instructs Gemini to:
    - Intelligently map ANY column name to CRM fields
    - Apply strict validation rules (allowed status values, etc.)
@@ -282,10 +296,33 @@ Set environment variable: `NEXT_PUBLIC_BACKEND_URL=https://your-backend.onrender
 5. Add environment variable: `GEMINI_API_KEY=your_key`
 
 ---
+## Notes
+
+For this assignment, the application is intentionally implemented as a stateless system.
+
+Imported leads are persisted client-side using localStorage and displayed in the Manage Leads screen.
+
+This keeps the solution lightweight while satisfying the assignment requirements.
+
+In a production environment, this can be replaced with a database such as PostgreSQL, MySQL or MongoDB without changing the AI extraction pipeline.
+
+---
+## 🌐 Live Demo
+
+Frontend:
+https://groweasy-ai-csv-importer-zeta.vercel.app
+
+Backend:
+https://groweasy-csv-importer-api-4yl2.onrender.com
+
+Health Check:
+https://groweasy-csv-importer-api-4yl2.onrender.com/api/health
+
+---
 
 ## 👨‍💻 Position Applied For
 
-**Software Developer Intern**
+Software Developer (Full-Time)
 
 ---
 
